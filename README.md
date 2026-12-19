@@ -1,61 +1,47 @@
 # Learn with Obil
 
-Animated slide lessons for Cambridge **O Level** and **A Level** students in Physics, Maths and Computer Science.
+Animated slide lessons for Cambridge O Level and A Level Physics, Maths and Computer Science.
+Live site: https://learnwithobil.obil-alpha.workers.dev/
 
-**Live site:** https://learnwithobil.obil-alpha.workers.dev/
+## What is in this folder
 
-Each lesson explains the idea first and then shows it moving on screen. After that it works through real Cambridge past-paper questions step by step, using the words the mark scheme looks for.
+| Path | What it is |
+|---|---|
+| `index.html` | The whole website: home page, subject and level pages, contact page |
+| `img/` | Logo, favicon and the pictures used on the site (deck covers and banner stills) |
+| `fonts/` | Fredoka and Nunito, stored here so the site needs no outside font service |
+| `physics/o-level/` | Light and Waves slides (HTML) and their PDFs |
+| `physics/a-level/` | Magnetism and AC slides (HTML) and their PDFs |
+| `maths/a-level/` | Integration slides (HTML) and PDF |
 
----
+Every slide deck is one HTML file that also works offline. Inside a deck: arrow keys, the
+bottom bar, a click or a swipe move through it; F is full screen; the bar has
+"Website", "PDF" and "HTML" buttons.
 
-## What's on the site
+## Slide decks
 
-| Subject | O Level | A Level |
-|---|---|---|
-| Physics | 5054: Light, General Properties of Waves | 9702: Alternating Current |
-| Maths | 4024: coming soon | 9709: coming soon |
-| Computer Science | 2210: coming soon | 9618: coming soon |
+| Deck | Level | File | Slides |
+|---|---|---|---|
+| Magnetic fields & electromagnetic induction | A Level Physics 9702 | `physics/a-level/magnetism-slides.html` | 93 |
+| Alternating Current | A Level Physics 9702 | `physics/a-level/ac-slides.html` | 38 |
+| Light | O Level Physics 5054 | `physics/o-level/light-slides.html` | 89 |
+| General Properties of Waves | O Level Physics 5054 | `physics/o-level/waves-slides.html` | 31 |
+| Integration | A Level Maths 9709 (P1) | `maths/a-level/integration-slides.html` | 38 |
 
-Students choose a **subject**, then **O Level or A Level**, then **Interactive Slides** or **Topicals**.
+## Adding a new deck
 
-## Using the slides
-
-- **Next / previous:** arrow keys, Space, a click, or a swipe on a phone
-- **Full screen:** press **F**
-- Works offline once a deck has loaded, on a phone, a laptop or a classroom screen
-
-## Folder layout
-
-```
-index.html                  the website (home page, subject pages, contact)
-img/                        logo, icons and slide previews
-fonts/                      Fredoka and Nunito, stored with the site
-physics/o-level/            O Level Physics slide decks
-physics/a-level/            A Level Physics slide decks
-```
-
-## Adding a new topic
-
-1. Upload the new deck into the right folder, for example `physics/o-level/`.
-2. Open `index.html` and find the `SITE` list near the top.
-3. Copy an existing line under `slides` and change the title, code, description and file name:
+1. Put the deck's HTML (and PDF) in the right folder, e.g. `maths/o-level/`.
+2. Put a cover picture in `img/` (16:9, about 960 × 540).
+3. In `index.html`, find `const SITE = {` and add one line under that level's `slides: [ ... ]`:
 
 ```js
-{ title: "Light", code: "Topic 3.2", text: "Reflection, refraction, lenses and the eye.", file: "physics/o-level/light-slides.html", thumb: "img/light-cover.jpg", count: 43 },
+{ title: "Trigonometry", code: "Topic 6", text: "One sentence about the deck.", file: "maths/o-level/trig-slides.html", pdf: "maths/o-level/trig-slides.pdf", thumb: "img/trig-cover.jpg", live: "img/trig-live.jpg", at: 12, short: "Trig", count: 40 },
 ```
 
-4. Commit. The site updates itself within about a minute.
+`live` is the picture shown in the rotating tablet on the home page and `at` is the slide
+it opens at. Leave `live` out if the deck should not appear in the tablet.
 
-`thumb` (a preview picture in `img/`) and `count` (number of slides) are optional.
+## Publishing
 
-## Hosting
-
-The site is plain HTML with no build step. It is hosted on Cloudflare and redeploys automatically on every commit to this repository.
-
-## Contact
-
-Questions about a topic or a class: **obil.alpha@gmail.com**
-
----
-
-© 2026 Learn with Obil. All rights reserved.
+The site is static. Upload the folder's contents to the GitHub repository; Cloudflare
+rebuilds the site automatically after each commit.

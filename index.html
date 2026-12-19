@@ -11,7 +11,7 @@
 <meta property="og:title" content="Learn with Obil">
 <meta property="og:site_name" content="Learn with Obil">
 <meta property="og:description" content="Animated slide lessons for Cambridge O Level and A Level Physics, Maths and Computer Science.">
-<meta property="og:image" content="img/light-lens.jpg">
+<meta property="og:image" content="img/mag-live.jpg">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -54,7 +54,7 @@ h1,h2,h3{font-family:var(--display);color:var(--ink);font-weight:600;margin:0;le
 @media(min-width:761px){.nav-cta{display:none!important}}
 .nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .nav a:hover::after,.nav a[aria-current="true"]::after{transform:scaleX(1)}
-@media(max-width:480px){.top .brand{font-size:17px;gap:8px}.top .brand img{height:30px}.nav a{padding:8px 10px}}
+@media(max-width:480px){.top .brand{font-size:17px;gap:8px}.top .brand img{height:34px}.top .bt{display:none}.nav a{padding:8px 10px}}
 @media(max-width:760px){.nav a:not(.nav-cta):not([href="#contact"]){display:none}}
 
 /* buttons */
@@ -77,13 +77,43 @@ h1,h2,h3{font-family:var(--display);color:var(--ink);font-weight:600;margin:0;le
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px}
 .codes{margin-top:28px;max-width:44ch;font-weight:700;font-size:15px;color:var(--muted)}
 .codes b{color:var(--ink);font-weight:800}
-.screen{position:relative;display:block;border-radius:var(--r);background:var(--ink);padding:12px;box-shadow:0 30px 60px -20px rgba(20,20,20,.35);text-decoration:none}
-.screen-in{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#FBF6EE}
-.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
-.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.screen:hover{transform:translateY(-2px)}
-.screen{transition:transform .3s var(--ease)}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{min-height:auto}}
+
+/* hero tablet: decks rotate through */
+.stagey{position:relative;padding:34px 0 10px;perspective:1600px}
+.tab{position:relative;z-index:2;border-radius:30px;background:#0E0D0C;padding:14px;box-shadow:0 40px 70px -28px rgba(20,20,20,.5),inset 0 0 0 2px #2A2622;
+ transform:rotateY(var(--ry,-7deg)) rotateX(var(--rx,4deg));transform-style:preserve-3d;transition:transform .8s var(--ease)}
+.tab::before{content:"";position:absolute;left:50%;top:6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#34302B}
+.tab-in{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0E0D0C}
+.reel a{position:absolute;inset:0;display:block;opacity:0;transition:opacity .9s ease;text-decoration:none}
+.reel a.on{opacity:1;z-index:1}
+.reel img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s linear}
+.reel a.on img{transform:scale(1)}
+.reel .cap{position:absolute;left:14px;bottom:14px;right:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.reel .chip{background:rgba(14,13,12,.88);color:#F3EFE6;border-radius:14px;padding:9px 14px;transform:translateY(12px);opacity:0;transition:transform .6s var(--ease) .25s,opacity .6s .25s}
+.reel a.on .chip{transform:none;opacity:1}
+.reel .chip small{display:block;font:800 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#FF9A4D}
+.reel .chip b{font:600 clamp(16px,1.6vw,21px)/1.15 var(--display)}
+.reel .go{background:var(--accent);color:var(--ink);font:800 13px var(--body);border-radius:99px;padding:8px 14px;white-space:nowrap;opacity:0;transition:opacity .5s .4s}
+.reel a.on .go{opacity:1}
+.segs{position:absolute;left:14px;right:14px;top:12px;z-index:3;display:flex;gap:6px}
+.segs i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+.segs i b{display:block;height:100%;width:100%;background:#FF9A4D;transform:scaleX(0);transform-origin:left}
+.segs i.done b{transform:scaleX(1)}
+.segs i.on b{animation:seg var(--dur,6.5s) linear forwards}
+.stagey.paused .segs i.on b{animation-play-state:paused}
+@keyframes seg{to{transform:scaleX(1)}}
+.flo{position:absolute;z-index:1;width:46%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0E0D0C;box-shadow:0 24px 40px -20px rgba(20,20,20,.45);border:6px solid #0E0D0C;transition:opacity .8s ease}
+.flo img{width:100%;height:100%;object-fit:cover}
+.flo-a{left:-9%;top:-2%;transform:rotate(-7deg);animation:bob 7s ease-in-out infinite}
+.flo-b{right:-8%;bottom:4%;transform:rotate(6deg);animation:bob 8s ease-in-out -3s infinite}
+.flo.fade{opacity:0}
+@keyframes bob{50%{translate:0 -12px}}
+.reel-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;position:relative;z-index:3}
+.reel-nav button{font:800 13px var(--body);color:var(--ink);background:var(--surface);border:0;box-shadow:0 0 0 1px var(--line);border-radius:99px;min-height:40px;padding:0 14px;cursor:pointer;transition:background .2s,color .2s}
+.reel-nav button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+@media(max-width:900px){.flo{display:none}.tab{--ry:0deg;--rx:0deg}.stagey{padding-top:8px}}
+@media(max-width:520px){.reel .go{display:none}.tab{padding:9px;border-radius:22px}}
 
 /* entrance, once on load */
 [data-enter] > *{opacity:0;transform:translateY(18px);animation:enter .8s var(--ease) forwards}
@@ -118,8 +148,8 @@ main section{padding:clamp(72px,10vw,128px) 0}
 #inside{background:var(--bg)}
 #subjects{padding-bottom:clamp(56px,7vw,96px)}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.shots a{position:relative;display:block;border-radius:var(--r);overflow:hidden;background:#FBF6EE;aspect-ratio:16/9;box-shadow:0 0 0 1px var(--line)}
-.shots img{width:100%;height:100%;object-fit:contain;transition:transform .5s var(--ease)}
+.shots a{position:relative;display:block;border-radius:var(--r);overflow:hidden;background:#0E0D0C;aspect-ratio:16/9;box-shadow:0 0 0 1px var(--line)}
+.shots img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .shots a:hover img{transform:scale(1.03)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px}
 .steps p{margin:0}
@@ -191,6 +221,7 @@ body.routed #page{display:block}
 .topic .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .topic .pic:hover img{transform:scale(1.03)}
 .topic h2{font-size:30px}
+.t-acts{display:flex;gap:10px;flex-wrap:wrap}
 .topic .code{font-weight:800;font-size:14px;color:var(--accent-deep);margin-bottom:4px}
 .topic p{margin:6px 0 0;max-width:52ch}
 @media(max-width:860px){.topic{grid-template-columns:1fr;gap:14px}}
@@ -218,9 +249,6 @@ footer a:hover{color:var(--accent-deep)}
 .subj-row::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
 .subj-row:hover::before{transform:scaleX(1)}
 .subj-row:hover h3{transform:translateX(10px)}
-.screen{transform:translate(var(--px,0px),var(--py,0px));transition:transform .6s var(--ease)}
-.screen:hover{transform:translate(var(--px,0px),calc(var(--py,0px) - 3px))}
-.screen-in{animation:float 6s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
 .btn{transform:translate(var(--mx,0px),var(--my,0px))}
 .btn:hover{transform:translate(var(--mx,0px),calc(var(--my,0px) - 2px))}
@@ -239,7 +267,7 @@ footer a:hover{color:var(--accent-deep)}
 ::view-transition-new(root){animation:vt-in .5s var(--ease) both}
 @keyframes vt-out{to{opacity:0;transform:translateY(-14px)}}
 @keyframes vt-in{from{opacity:0;transform:translateY(26px)}}
-@media (prefers-reduced-motion:reduce){.rv,.big .ch,#page-in > *,.topic,.empty,.contact > *,.choose .choice{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}.screen-in{animation:none}#prog{display:none}}
+@media (prefers-reduced-motion:reduce){.rv,.big .ch,#page-in > *,.topic,.empty,.contact > *,.choose .choice{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}.flo{animation:none}.reel img{transition:none}#prog{display:none}}
 </style>
 </head>
 <body>
@@ -247,7 +275,7 @@ footer a:hover{color:var(--accent-deep)}
 <header class="top nav-bar" id="top">
   <a class="skip" href="#content">Skip to content</a>
   <div class="wrap">
-    <a class="brand" href="#"><img src="img/logo-360.png" alt="" width="40" height="48">Learn with Obil</a>
+    <a class="brand" href="#"><img src="img/logo.png" alt="" width="83" height="48"><span class="bt">Learn with Obil</span></a>
     <nav class="nav" aria-label="Subjects">
       <a href="#physics">Physics</a>
       <a href="#maths">Maths</a>
@@ -266,17 +294,22 @@ footer a:hover{color:var(--accent-deep)}
           <p class="lede">Watch each idea happen on screen, then learn how Cambridge examiners want it answered.</p>
           <div class="acts">
             <a class="btn btn-ink" href="#subjects">Choose your subject</a>
-            <a class="btn btn-line" href="physics/o-level/light-slides.html" target="_blank" rel="noopener">Try the Light slides</a>
+            <a class="btn btn-line" href="physics/a-level/magnetism-slides.html" target="_blank" rel="noopener">Newest: Magnetism (A Level)</a>
           </div>
           <p class="codes">Following the Cambridge syllabuses: Physics <b>5054</b> and <b>9702</b>, Maths <b>4024</b> and <b>9709</b>, Computer Science <b>2210</b> and <b>9618</b>.</p>
         </div>
         <div data-enter>
-          <a class="screen" href="physics/o-level/light-slides.html#25" target="_blank" rel="noopener" aria-label="Open the Light slides at the lens diagram">
-            <div class="screen-in">
-              <img src="img/light-lens.jpg" alt="A converging lens ray diagram from the Light slides">
-              <iframe id="live" title="Light slides, lens ray diagram" tabindex="-1" loading="lazy" data-src="physics/o-level/light-slides.html#25"></iframe>
+          <div class="stagey" id="stagey">
+            <div class="flo flo-a" aria-hidden="true"><img alt=""></div>
+            <div class="flo flo-b" aria-hidden="true"><img alt=""></div>
+            <div class="tab" id="tab">
+              <div class="tab-in">
+                <div class="segs" id="segs"></div>
+                <div class="reel" id="reel" aria-live="polite"></div>
+              </div>
             </div>
-          </a>
+            <div class="reel-nav" id="reel-nav" aria-label="Choose a deck"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -295,12 +328,12 @@ footer a:hover{color:var(--accent-deep)}
       <div class="wrap">
         <div class="sec-head">
           <h2 id="inside-h">What a lesson looks like</h2>
-          <p>Use the arrow keys or tap to move through a deck. It works on a phone, a laptop or the classroom screen.</p>
+          <p>Use the arrow keys, the buttons or a swipe to move through a deck. It works on a phone, a laptop or the classroom screen, and every deck downloads as a PDF or as one HTML file that works offline.</p>
         </div>
         <div class="shots">
-          <a href="physics/o-level/light-slides.html#25" target="_blank" rel="noopener" aria-label="Light: object between F and 2F"><img src="img/light-lens.jpg" alt="Ray diagram for an object between F and 2F"></a>
-          <a href="physics/a-level/ac-slides.html#5" target="_blank" rel="noopener" aria-label="Alternating Current: one turn, one cycle"><img src="img/ac-live.jpg" alt="Charges moving in an AC circuit beside a current-time graph"></a>
-          <a href="physics/o-level/waves-slides.html#5" target="_blank" rel="noopener" aria-label="Waves: transverse and longitudinal"><img src="img/waves-live.jpg" alt="Transverse and longitudinal waves moving side by side"></a>
+          <a href="physics/a-level/magnetism-slides.html#26" target="_blank" rel="noopener" aria-label="Magnetism: the catapult field"><img src="img/mag-live.jpg" alt="Field lines bunching around a wire between two magnet poles" loading="lazy"></a>
+          <a href="physics/o-level/light-slides.html#63" target="_blank" rel="noopener" aria-label="Light: a lens ray diagram"><img src="img/light-lens.jpg" alt="A converging lens ray diagram" loading="lazy"></a>
+          <a href="maths/a-level/integration-slides.html#13" target="_blank" rel="noopener" aria-label="Integration: bracket in the denominator"><img src="img/integ-live.jpg" alt="An integral worked out step by step" loading="lazy"></a>
         </div>
         <div class="steps">
           <p><strong>The idea first</strong>What it is, why it happens, where you meet it. Short and in plain words.</p>
@@ -321,7 +354,7 @@ footer a:hover{color:var(--accent-deep)}
 
 <footer class="closing">
   <div class="wrap">
-    <a class="brand" href="#"><img src="img/logo-360.png" alt="" width="33" height="40" style="height:40px">Learn with Obil</a>
+    <a class="brand" href="#"><img src="img/logo.png" alt="" width="69" height="40" style="height:40px"><span class="bt">Learn with Obil</span></a>
     <nav aria-label="Footer"><a href="#physics">Physics</a><a href="#maths">Maths</a><a href="#computer-science">Computer Science</a><a href="#contact">Contact</a></nav>
     <span>© 2026 Learn with Obil</span>
   </div>
@@ -335,17 +368,18 @@ footer a:hover{color:var(--accent-deep)}
 const SITE = {
   physics: {
     name: "Physics",
-    blurb: "Light, waves, electricity and more, with every diagram animated.",
+    blurb: "Light, waves, magnetism, AC and more, with every diagram animated.",
     levels: {
       "o-level": { name: "O Level", code: "5054",
         slides: [
-          { title: "Light", code: "Topic 3.2", text: "Reflection, refraction, total internal reflection, lenses, the eye and dispersion.", file: "physics/o-level/light-slides.html", thumb: "img/light-cover.jpg", count: 43 },
-          { title: "General Properties of Waves", code: "Topic 3.1", text: "Transverse and longitudinal waves, v = fλ, wave graphs, the ripple tank and echoes.", file: "physics/o-level/waves-slides.html", thumb: "img/waves-cover.jpg", count: 31 }
+          { title: "Light", code: "Topic 3.2", text: "Reflection, plane-mirror images, refraction with both refractive-index formulas, total internal reflection, lenses, the eye and dispersion.", file: "physics/o-level/light-slides.html", pdf: "physics/o-level/light-slides.pdf", thumb: "img/light-cover.jpg", live: "img/light-lens.jpg", at: 63, short: "Light", count: 89 },
+          { title: "General Properties of Waves", code: "Topic 3.1", text: "Transverse and longitudinal waves, v = fλ, wave graphs, the ripple tank and echoes.", file: "physics/o-level/waves-slides.html", pdf: "physics/o-level/waves-slides.pdf", thumb: "img/waves-cover.jpg", live: "img/waves-live.jpg", at: 5, short: "Waves", banner: "Properties of waves", count: 31 }
         ],
         topicals: [] },
       "a-level": { name: "A Level", code: "9702",
         slides: [
-          { title: "Alternating Current", code: "Topic 21", text: "Sinusoidal AC, r.m.s. values, mean power, rectification and smoothing.", file: "physics/a-level/ac-slides.html", thumb: "img/ac-cover.jpg", count: 38 }
+          { title: "Magnetic fields & electromagnetic induction", code: "Topic 20 · A2", text: "Field patterns, F = BIL sin θ, forces between wires, charged particles, velocity selectors, the Hall effect, flux, Faraday and Lenz.", file: "physics/a-level/magnetism-slides.html", pdf: "physics/a-level/magnetism-slides.pdf", thumb: "img/magnetism-cover.jpg", live: "img/mag-live.jpg", at: 26, short: "Magnetism", banner: "Magnetic fields & induction", count: 93 },
+          { title: "Alternating Current", code: "Topic 21 · A2", text: "Sinusoidal AC, r.m.s. values, mean power, rectification and smoothing.", file: "physics/a-level/ac-slides.html", pdf: "physics/a-level/ac-slides.pdf", thumb: "img/ac-cover.jpg", live: "img/ac-live.jpg", at: 5, short: "AC", banner: "Alternating current", count: 38 }
         ],
         topicals: [] }
     }
@@ -357,7 +391,7 @@ const SITE = {
       "o-level": { name: "O Level", code: "4024", slides: [], topicals: [] },
       "a-level": { name: "A Level", code: "9709",
         slides: [
-          { title: "Integration", code: "Paper 1 (Pure 1)", text: "The power rule, brackets in six cases, area under a curve, volume of rotation and reverse working.", file: "maths/a-level/integration-slides.html", thumb: "img/integration-cover.jpg", count: 38 }
+          { title: "Integration", code: "Paper 1 (Pure 1)", text: "The power rule, brackets in six cases, area under a curve, volume of rotation and reverse working.", file: "maths/a-level/integration-slides.html", pdf: "maths/a-level/integration-slides.pdf", thumb: "img/integration-cover.jpg", live: "img/integ-live.jpg", at: 13, short: "Integration", count: 38 }
         ],
         topicals: [] }
     }
@@ -449,7 +483,7 @@ function render() {
       <article class="topic">
         <a class="pic" href="${t.file}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${t.thumb ? `<img src="${t.thumb}" alt="" loading="lazy">` : ""}</a>
         <div><div class="code">${esc(t.code)}${t.count ? ` · ${t.count} slides` : ""}</div><h2>${esc(t.title)}</h2><p>${esc(t.text)}</p></div>
-        <a class="btn btn-ink" href="${t.file}" target="_blank" rel="noopener">${K.btn}</a>
+        <div class="t-acts"><a class="btn btn-ink" href="${t.file}" target="_blank" rel="noopener">${K.btn}</a>${t.pdf ? `<a class="btn btn-line" href="${t.pdf}" download>PDF</a>` : ""}</div>
       </article>`).join("")
     : `<div class="empty"><h2>${kk === "topicals" ? "Topicals are on the way" : "The first decks are on the way"}</h2>
         <p>I'm putting the ${esc(title)} ${kk === "topicals" ? "topical sets" : "slides"} together now. ${sk !== "physics" ? "Physics already has decks you can open." : ""}</p>
@@ -499,13 +533,6 @@ reveal(".statement p", "", 0);
 const prog = document.getElementById("prog");
 addEventListener("scroll", () => { const h = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; }, { passive: true });
 
-/* hero screen follows the pointer a little */
-const hero = document.querySelector(".hero"), scr = document.querySelector(".screen");
-if (hero && scr && !RM && matchMedia("(pointer:fine)").matches) {
-  hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); scr.style.setProperty("--px", ((e.clientX - r.left) / r.width - .5) * 22 + "px"); scr.style.setProperty("--py", ((e.clientY - r.top) / r.height - .5) * 16 + "px"); });
-  hero.addEventListener("pointerleave", () => { scr.style.setProperty("--px", "0px"); scr.style.setProperty("--py", "0px"); });
-}
-
 /* buttons lean towards the pointer */
 function magnet() {
   if (RM || !matchMedia("(pointer:fine)").matches) return;
@@ -520,13 +547,45 @@ function magnet() {
 const bar = document.getElementById("top");
 addEventListener("scroll", () => bar.classList.toggle("scrolled", scrollY > 8), { passive: true });
 
-/* hero: swap the still for the live slide once the page has loaded */
-addEventListener("load", () => {
-  const f = document.getElementById("live");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { f.remove(); return; }
-  f.onload = () => { try { f.contentDocument.getElementById("hud").style.display = "none"; } catch (e) {} };
-  f.src = f.dataset.src;
-});
+/* hero: decks rotate through the tablet */
+(() => {
+  const order = [["physics", "a-level"], ["physics", "o-level"], ["maths", "a-level"], ["maths", "o-level"], ["computer-science", "a-level"], ["computer-science", "o-level"]];
+  const decks = [];
+  order.forEach(([sk, lk]) => { const S = SITE[sk], L = S && S.levels[lk]; if (L) L.slides.forEach(t => { if (t.live) decks.push({ ...t, tag: `${L.name} ${S.name} · ${L.code}` }); }); });
+  const box = document.getElementById("stagey"), reel = document.getElementById("reel"), segs = document.getElementById("segs"), nav = document.getElementById("reel-nav");
+  if (!decks.length || !box) return;
+  reel.innerHTML = decks.map((d, i) => `<a href="${d.file}#${d.at || 1}" target="_blank" rel="noopener" aria-label="Open ${esc(d.title)}" tabindex="${i ? -1 : 0}">
+    <img src="${d.live}" alt="${esc(d.title)} slide" ${i ? 'loading="lazy"' : ""}><span class="cap"><span class="chip"><small>${esc(d.tag)}</small><b>${esc(d.banner || d.short || d.title)}</b></span><span class="go">Open deck →</span></span></a>`).join("");
+  segs.innerHTML = decks.map(() => "<i><b></b></i>").join("");
+  nav.innerHTML = decks.map((d, i) => `<button type="button" aria-pressed="${!i}">${esc(d.short || d.title)}</button>`).join("");
+  const A = [...reel.children], G = [...segs.children], B = [...nav.children], fa = box.querySelector(".flo-a"), fb = box.querySelector(".flo-b");
+  const RMo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let k = 0, timer = null;
+  function setFlo(el, d) { el.classList.add("fade"); setTimeout(() => { el.querySelector("img").src = d.live; el.classList.remove("fade"); }, 400); }
+  function show(n) {
+    k = (n + decks.length) % decks.length;
+    A.forEach((a, i) => { a.classList.toggle("on", i === k); a.tabIndex = i === k ? 0 : -1; });
+    G.forEach((g, i) => { g.className = i < k ? "done" : i === k ? "on" : ""; void g.offsetWidth; });
+    B.forEach((b, i) => b.setAttribute("aria-pressed", i === k));
+    if (decks.length > 1) { setFlo(fa, decks[(k + decks.length - 1) % decks.length]); setFlo(fb, decks[(k + 1) % decks.length]); }
+  }
+  const DUR = 6500;
+  function tick() { clearTimeout(timer); if (RMo) return; timer = setTimeout(() => { if (!box.classList.contains("paused")) show(k + 1); tick(); }, DUR); }
+  B.forEach((b, i) => b.onclick = () => { show(i); tick(); });
+  box.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") box.classList.add("paused"); });
+  box.addEventListener("pointerleave", () => { box.classList.remove("paused"); });
+  box.addEventListener("focusin", () => box.classList.add("paused")); box.addEventListener("focusout", () => box.classList.remove("paused"));
+  let sx = null; reel.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+  reel.addEventListener("touchend", e => { if (sx === null) return; const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 40) { show(k + (d < 0 ? 1 : -1)); tick(); } sx = null; });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else tick(); });
+  /* the tablet tilts a little towards the pointer */
+  const tab = document.getElementById("tab"), hero = document.querySelector(".hero");
+  if (!RMo && matchMedia("(pointer:fine)").matches && hero) {
+    hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); tab.style.setProperty("--ry", (((e.clientX - r.left) / r.width - .5) * 10 - 5) + "deg"); tab.style.setProperty("--rx", (4 - ((e.clientY - r.top) / r.height - .5) * 8) + "deg"); });
+    hero.addEventListener("pointerleave", () => { tab.style.removeProperty("--ry"); tab.style.removeProperty("--rx"); });
+  }
+  show(0); tick();
+})();
 
 /* statement moment: words turn to ink as the line crosses the screen */
 (() => {
