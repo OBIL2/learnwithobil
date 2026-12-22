@@ -287,7 +287,7 @@ footer a:hover{color:var(--accent-deep)}
           <p class="lede">Watch each idea happen on screen, then learn how Cambridge examiners want it answered.</p>
           <div class="acts">
             <a class="btn btn-ink" href="#subjects">Choose your subject</a>
-            <a class="btn btn-line" href="physics/a-level/magnetism-slides.html" target="_blank" rel="noopener">Newest: Magnetism (A Level)</a>
+            <a class="btn btn-line" href="#physics/a-level/slides">New: A2 Physics fields</a>
           </div>
           <p class="codes">Following the Cambridge syllabuses: Physics <b>5054</b> and <b>9702</b>, Maths <b>4024</b> and <b>9709</b>, Computer Science <b>2210</b> and <b>9618</b>.</p>
         </div>
@@ -318,7 +318,7 @@ footer a:hover{color:var(--accent-deep)}
       <div class="wrap">
         <div class="sec-head">
           <h2 id="inside-h">What a lesson looks like</h2>
-          <p>Use the arrow keys, the buttons or a swipe to move through a deck. It works on a phone, a laptop or the classroom screen, and every deck downloads as a PDF or as one HTML file that works offline.</p>
+          <p>Use the arrow keys, the buttons or a swipe to move through a deck. It works on a phone, a laptop or the classroom screen, and every deck downloads as one HTML file that works offline.</p>
         </div>
         <div class="shots">
           <a href="physics/a-level/magnetism-slides.html#26" target="_blank" rel="noopener" aria-label="Magnetism: the catapult field"><img src="img/mag-live.jpg" alt="Field lines bunching around a wire between two magnet poles" loading="lazy"></a>
@@ -358,18 +358,21 @@ footer a:hover{color:var(--accent-deep)}
 const SITE = {
   physics: {
     name: "Physics",
-    blurb: "Light, waves, magnetism, AC and more, with every diagram animated.",
+    blurb: "Light, waves, gravitation, electric fields, capacitance, magnetism, AC and more, with every diagram animated.",
     levels: {
       "o-level": { name: "O Level", code: "5054",
         slides: [
-          { title: "Light", code: "Topic 3.2", text: "Reflection, plane-mirror images, refraction with both refractive-index formulas, total internal reflection, lenses, the eye and dispersion.", file: "physics/o-level/light-slides.html", pdf: "physics/o-level/light-slides.pdf", thumb: "img/light-cover.jpg", live: "img/light-lens.jpg", at: 63, short: "Light", count: 89 },
-          { title: "General Properties of Waves", code: "Topic 3.1", text: "Transverse and longitudinal waves, v = fλ, wave graphs, the ripple tank and echoes.", file: "physics/o-level/waves-slides.html", pdf: "physics/o-level/waves-slides.pdf", thumb: "img/waves-cover.jpg", live: "img/waves-live.jpg", at: 5, short: "Waves", banner: "Properties of waves", count: 31 }
+          { title: "Light", code: "Topic 3.2", text: "Reflection, plane-mirror images, refraction with both refractive-index formulas, total internal reflection, lenses, the eye and dispersion.", file: "physics/o-level/light-slides.html", thumb: "img/light-cover.jpg", live: "img/light-lens.jpg", at: 63, short: "Light", count: 89 },
+          { title: "General Properties of Waves", code: "Topic 3.1", text: "Transverse and longitudinal waves, v = fλ, wave graphs, the ripple tank and echoes.", file: "physics/o-level/waves-slides.html", thumb: "img/waves-cover.jpg", live: "img/waves-live.jpg", at: 5, short: "Waves", banner: "Properties of waves", count: 31 }
         ],
         topicals: [] },
       "a-level": { name: "A Level", code: "9702",
         slides: [
-          { title: "Magnetic fields & electromagnetic induction", code: "Topic 20 · A2", text: "Field patterns, F = BIL sin θ, forces between wires, charged particles, velocity selectors, the Hall effect, flux, Faraday and Lenz.", file: "physics/a-level/magnetism-slides.html", pdf: "physics/a-level/magnetism-slides.pdf", thumb: "img/magnetism-cover.jpg", live: "img/mag-live.jpg", at: 26, short: "Magnetism", banner: "Magnetic fields & induction", count: 93 },
-          { title: "Alternating Current", code: "Topic 21 · A2", text: "Sinusoidal AC, r.m.s. values, mean power, rectification and smoothing.", file: "physics/a-level/ac-slides.html", pdf: "physics/a-level/ac-slides.pdf", thumb: "img/ac-cover.jpg", live: "img/ac-live.jpg", at: 5, short: "AC", banner: "Alternating current", count: 38 }
+          { title: "Gravitational fields", code: "Topic 13 · A2", text: "Field lines, Newton's law, g, potential and energy, escape speed, orbits, geostationary satellites and binary stars.", file: "physics/a-level/gravitation-slides.html", thumb: "img/gravitation-cover.jpg", live: "img/grav-live.jpg", at: 43, short: "Gravitation", banner: "Gravitational fields", count: 59 },
+          { title: "Electric fields", code: "Topic 18 · A2", text: "Field patterns, E = V/d, charged particles and oil drops, Coulomb's law, point charges, potential and potential energy.", file: "physics/a-level/electric-fields-slides.html", thumb: "img/electric-fields-cover.jpg", live: "img/efld-live.jpg", at: 8, short: "Electric fields", banner: "Electric fields", count: 59 },
+          { title: "Capacitance", code: "Topic 19 · A2", text: "C = Q/V, energy ½QV, isolated spheres, series and parallel, sharing charge and exponential discharge.", file: "physics/a-level/capacitance-slides.html", thumb: "img/capacitance-cover.jpg", live: "img/capa-live.jpg", at: 35, short: "Capacitance", banner: "Capacitance", count: 51 },
+          { title: "Magnetic fields & electromagnetic induction", code: "Topic 20 · A2", text: "Field patterns, F = BIL sin θ, forces between wires, charged particles, velocity selectors, the Hall effect, flux, Faraday and Lenz.", file: "physics/a-level/magnetism-slides.html", thumb: "img/magnetism-cover.jpg", live: "img/mag-live.jpg", at: 26, short: "Magnetism", banner: "Magnetic fields & induction", count: 93 },
+          { title: "Alternating Current", code: "Topic 21 · A2", text: "Sinusoidal AC, r.m.s. values, mean power, rectification and smoothing.", file: "physics/a-level/ac-slides.html", thumb: "img/ac-cover.jpg", live: "img/ac-live.jpg", at: 5, short: "AC", banner: "Alternating current", count: 38 }
         ],
         topicals: [] }
     }
@@ -381,7 +384,7 @@ const SITE = {
       "o-level": { name: "O Level", code: "4024", slides: [], topicals: [] },
       "a-level": { name: "A Level", code: "9709",
         slides: [
-          { title: "Integration", code: "Paper 1 (Pure 1)", text: "The power rule, brackets in six cases, area under a curve, volume of rotation and reverse working.", file: "maths/a-level/integration-slides.html", pdf: "maths/a-level/integration-slides.pdf", thumb: "img/integration-cover.jpg", live: "img/integ-live.jpg", at: 13, short: "Integration", count: 38 }
+          { title: "Integration", code: "Paper 1 (Pure 1)", text: "The power rule, brackets in six cases, area under a curve, volume of rotation and reverse working.", file: "maths/a-level/integration-slides.html", thumb: "img/integration-cover.jpg", live: "img/integ-live.jpg", at: 13, short: "Integration", count: 38 }
         ],
         topicals: [] }
     }
@@ -473,7 +476,7 @@ function render() {
       <article class="topic">
         <a class="pic" href="${t.file}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${t.thumb ? `<img src="${t.thumb}" alt="" loading="lazy">` : ""}</a>
         <div><div class="code">${esc(t.code)}${t.count ? ` · ${t.count} slides` : ""}</div><h2>${esc(t.title)}</h2><p>${esc(t.text)}</p></div>
-        <div class="t-acts"><a class="btn btn-ink" href="${t.file}" target="_blank" rel="noopener">${K.btn}</a>${t.pdf ? `<a class="btn btn-line" href="${t.pdf}" download>PDF</a>` : ""}</div>
+        <div class="t-acts"><a class="btn btn-ink" href="${t.file}" target="_blank" rel="noopener">${K.btn}</a><a class="btn btn-line" href="${t.file}" download>Download</a></div>
       </article>`).join("")
     : `<div class="empty"><h2>${kk === "topicals" ? "Topicals are on the way" : "The first decks are on the way"}</h2>
         <p>I'm putting the ${esc(title)} ${kk === "topicals" ? "topical sets" : "slides"} together now. ${sk !== "physics" ? "Physics already has decks you can open." : ""}</p>
